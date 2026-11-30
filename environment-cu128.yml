@@ -1,0 +1,16 @@
+# Variant of environment.yml for GPUs that need CUDA >= 12.8 (RTX 50 series / RTX PRO Blackwell, sm_120).
+# PyTorch 2.7.1 (cu128) and a source build of gsplat are installed with pip afterwards, see README.md.
+name: osmsplat
+channels:
+  - nvidia/label/cuda-12.8.1
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - cuda-toolkit=12.8.1
+  - gcc_linux-64=13  # gsplat is compiled from source for these GPUs
+  - gxx_linux-64=13
+  - gdal
+  - libgdal-core
+  - proj
+  - zstd  # VIGOR terrain archives

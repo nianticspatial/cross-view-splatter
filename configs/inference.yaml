@@ -1,0 +1,46 @@
+# @package _global_
+# Interactive inference / demo on a Tanks and Temples scene:
+#   python scripts/inference.py            (viser viewer on http://localhost:8082)
+#   python scripts/inference.py datasets.tandt.overfit_to_scene=Barn visualize=False
+
+defaults:
+  - main  # inherit configs from main
+  - _self_
+  - /datasets@_group_.tandt: tandt
+  - override /model: vggt_sat
+  - override /hydra/job_logging: disabled
+  - override /hydra/hydra_logging: disabled
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+
+# inference specific configs
+output_dir: ${paths.output_root}/inference/
+save_outputs: True
+visualize: True
+num_batches: 10
+sky_mask: True
+port: 8082
+seed: 1
+
+data_loader:
+  train:
+    num_workers: 4
+
+checkpointing:
+  load: ${paths.weights_root}/cross_view_splatter_cvpr26.ckpt
+
+datasets:
+  tandt:
+    view_sampler:
+      num_context_views: 2
+      num_target_views: 2
+
+model:
+  gaussian_config:
+    use_gt_extrinsi_for_rendering: False
+    use_gt_intri_for_rendering: False
+  pretrained_weights: null
+  weights: null

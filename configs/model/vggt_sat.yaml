@@ -1,0 +1,21 @@
+defaults:
+  - gaussian_config: 3dgs
+  - backbone: aggregator_sat
+  - sat_camera_config: default
+
+_target_: osmsplat.models.vggt.VGGTSatConfig
+
+name: "vggt"
+img_size: 518
+patch_size: 14
+embed_dim: 1024
+
+heads: [depth, camera, 3dgs, terrain_3dgs]
+freeze: Null
+
+gs_head_type: 3dgs_dpt_anysplat
+
+predict_gs_from: depth
+
+pretrained_weights: ${paths.weights_root}/model.pt  # VGGT-1B weights (training init only)
+weights: null

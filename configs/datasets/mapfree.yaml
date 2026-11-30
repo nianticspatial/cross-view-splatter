@@ -1,0 +1,24 @@
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_mapfree
+
+name: mapfree
+root: ${paths.data_root}/mapfree/
+relative_pose: true
+cameras_are_circular: false
+load_every: 1
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+
+keep_metric: false
+rotate_90: true
+
+use_gps: true
+load_depth: true
+align_heading: False
+augment_satellite: True
+
+use_normals: True
+
+debug_mode: False

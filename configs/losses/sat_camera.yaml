@@ -1,0 +1,8 @@
+sat_camera:
+  _target_: osmsplat.losses.loss_sat_camera.LossSatCameraCfg
+
+  name: sat_camera
+  weight: 1
+  loss_type: sincos # Options: regression, sincos, bins
+  weight_uv : 10
+  weight_r : 1

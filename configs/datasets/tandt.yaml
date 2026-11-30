@@ -1,0 +1,19 @@
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_tandt
+
+name: tandt
+root: ${paths.data_root}/tanks_and_temples_outdoor/
+relative_pose: true
+cameras_are_circular: false
+load_every: 1
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+use_gps: true
+
+debug_mode: False
+
+# Data augmentation settings
+random_pertub_meters: 0.0
+random_pertub_rotation_degrees: 0.0

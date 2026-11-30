@@ -1,0 +1,6 @@
+3dgs_lpips:
+  _target_: osmsplat.losses.loss_3dgs_lpips.Loss3DGSLpipsCfg
+
+  name: 3dgs_lpips
+  weight: 0.05
+  apply_after_step: 0

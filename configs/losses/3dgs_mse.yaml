@@ -1,0 +1,10 @@
+3dgs_mse:
+  _target_: osmsplat.losses.loss_3dgs_mse.Loss3DGSMseCfg
+
+  name: 3dgs_mse
+  weight: 1
+  l1_loss: false
+  clamp_large_error: 0
+  clamp_after_step: 0
+
+  mode: combined

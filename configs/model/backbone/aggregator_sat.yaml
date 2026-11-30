@@ -1,0 +1,11 @@
+name: aggregator_sat
+
+_target_: osmsplat.models.backbone.vggt_aggregator_sat.AggregatorSatConfig
+
+use_sat_camera_token: true
+cross_attention_query: sat
+sat_camera_token_in: sat
+metadata_attention: alternate_attention_v2 
+meta_self_attention_acts_on: kv
+sat_patch_embed: dinov2_vits14_reg
+meta_block_depth: 12

@@ -1,0 +1,18 @@
+# @package _group_
+
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_vkitti
+
+name: vkitti
+root: ${paths.data_root}/vkitti/
+relative_pose: true
+load_every: 1
+cameras_are_circular: False
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+
+load_depth: true
+keep_metric: false
+use_normals: true

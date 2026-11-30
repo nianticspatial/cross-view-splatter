@@ -1,0 +1,5 @@
+3dgs_ssim:
+  _target_: osmsplat.losses.loss_3dgs_ssim.Loss3DGSSSIMCfg
+
+  name: 3dgs_ssim
+  weight: 0.02

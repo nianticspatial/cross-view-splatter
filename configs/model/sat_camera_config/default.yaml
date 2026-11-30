@@ -1,0 +1,11 @@
+_target_: osmsplat.heads.sat_camera_head.SatCameraHeadConfig
+
+dim_in: 1024
+pose_encoding_type: sincos
+trunk_depth: 1
+num_heads: 16
+mlp_ratio: 4
+init_values: 0.01
+uv_act: softplus # softplus for sincos
+angle_act: linear
+mode: simple

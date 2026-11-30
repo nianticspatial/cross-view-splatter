@@ -1,0 +1,13 @@
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_dl3dv
+
+name: dl3dv_benchmark
+root: ${paths.data_root}/DL3DV-Benchmark/
+relative_pose: true
+cameras_are_circular: false
+load_every: 1
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+use_gps: true

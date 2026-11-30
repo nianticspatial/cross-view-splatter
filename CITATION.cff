@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Cross-View Splatter: Feed-Forward View Synthesis with Georeferenced Images"
+authors:
+  - family-names: Turkulainen
+    given-names: Matias
+  - family-names: Krishnan
+    given-names: Akshay
+  - family-names: Aleotti
+    given-names: Filippo
+  - family-names: Sayed
+    given-names: Mohamed
+  - family-names: Garcia-Hernando
+    given-names: Guillermo
+  - family-names: Kannala
+    given-names: Juho
+  - family-names: Solin
+    given-names: Arno
+  - family-names: Brostow
+    given-names: Gabriel
+  - family-names: Turmukhambetov
+    given-names: Daniyar
+repository-code: "https://github.com/nianticspatial/cross-view-splatter"
+url: "https://nianticspatial.github.io/cross-view-splatter/"
+preferred-citation:
+  type: conference-paper
+  title: "Cross-View Splatter: Feed-Forward View Synthesis with Georeferenced Images"
+  authors:
+    - family-names: Turkulainen
+      given-names: Matias
+    - family-names: Krishnan
+      given-names: Akshay
+    - family-names: Aleotti
+      given-names: Filippo
+    - family-names: Sayed
+      given-names: Mohamed
+    - family-names: Garcia-Hernando
+      given-names: Guillermo
+    - family-names: Kannala
+      given-names: Juho
+    - family-names: Solin
+      given-names: Arno
+    - family-names: Brostow
+      given-names: Gabriel
+    - family-names: Turmukhambetov
+      given-names: Daniyar
+  collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  year: 2026
+  url: "https://arxiv.org/abs/2605.19656"

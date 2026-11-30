@@ -1,0 +1,5 @@
+scale:
+  _target_: osmsplat.losses.loss_scale.LossScaleCfg
+
+  name: scale
+  weight: 1

@@ -1,0 +1,5 @@
+3dgs_normal:
+  _target_: osmsplat.losses.loss_3dgs_normal.Loss3DGSNormalCfg
+
+  name: 3dgs_normal
+  weight: 0.1

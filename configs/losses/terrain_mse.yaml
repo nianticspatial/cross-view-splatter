@@ -1,0 +1,11 @@
+terrain_mse:
+  _target_: osmsplat.losses.loss_terrain_mse.LossTerrainMseCfg
+
+  name: terrain_mse
+  weight: 0.1
+  l1_loss: false
+  clamp_large_error: 0
+  clamp_after_step: 0
+
+  mode: terrain
+  mask_ground: false

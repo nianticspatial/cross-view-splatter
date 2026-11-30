@@ -1,0 +1,109 @@
+# @package _global_
+
+defaults:
+  - /datasets@_group_.metropolis: metropolis 
+  - /datasets@_group_.mapfree: mapfree
+  - /datasets@_group_.vkitti: vkitti
+  - override /model: vggt_sat
+  - override /losses: [depth, camera, 3dgs_mse, 3dgs_depth_consistency, terrain_height, terrain_mse, sky_depth, 3dgs_alpha, 3dgs_normal]
+
+# Logger type: "wandb" or "tensorboard"
+logger: wandb
+
+wandb:
+  name: metropolis_mapfree_vkitti_depth_camera_3dgsmse_3dgsdepthconsisency_terrainmse_skydepth_terrainheight_${data_loader.train.batch_size}
+  mode: offline  # set to online to log to Weights & Biases
+  tags: [metropolis, sat]
+
+tensorboard:
+  name: metropolis_mapfree_vkitti_depth_camera_3dgsmse_3dgsdepthconsisency_terrainmse_skydepth_terrainheight_${data_loader.train.batch_size}
+  mode: online
+
+losses:
+  depth:
+    weight: 1.0
+  sky_depth:
+    weight: 1.0
+  camera:
+    weight: 1.0
+  3dgs_alpha:
+    weight: 0.1
+  3dgs_mse:
+    weight: 1.0
+    mode: combined_and_ground
+  3dgs_depth_consistency:
+    weight: 1.0
+    mode: ground
+  terrain_height:
+    weight: 2.0
+    use_confidence: False
+  terrain_mse:
+    weight: 0.1
+    mode: terrain
+
+datasets:
+  metropolis:
+    align_heading: True
+    align_to_direction: north
+    augment_satellite: False
+    load_depth: True
+    view_sampler:
+      num_context_views: 3
+      num_target_views: 2
+  mapfree:
+    use_gps: False
+    load_depth: True
+    view_sampler:
+      num_context_views: 5
+      num_target_views: 0
+  vkitti:
+    load_depth: True
+    view_sampler:
+      num_context_views: 5
+      num_target_views: 0
+
+model:
+  gaussian_config:
+    use_gt_extrinsi_for_rendering: True
+    use_random_background: True
+    rasterize_mode: classic
+    use_valid_mask_for_detach: True
+  pretrained_weights: ${paths.weights_root}/model.pt
+  freeze: [ aggregator.patch_embed, 
+            aggregator.sat_patch_embed,
+            #aggregator.meta_blocks,
+            aggregator.global_blocks,
+            aggregator.frame_blocks,
+            aggregator.rope,
+            aggregator.camera_token,
+            aggregator.register_token,
+            #aggregator,
+            #depth,
+            #camera,
+            sat_camera,
+            ]
+
+data_loader:
+  train:
+    num_workers: 8
+    batch_size: 1
+
+train:
+  train_weights: [0.5, 0.3, 0.2] # metropolis, mapfree vkitti
+  save_debug_every_n_steps: 100
+
+optimizer:
+  lr: 1.0e-4
+  backbone_lr_multiplier: 0.1
+
+trainer:
+  max_steps: 150_000
+  val_check_interval: 150
+  gradient_clip_val: 1
+  accumulate_grad_batches: 1
+
+checkpointing:
+  load: null
+  every_n_train_steps: 1000
+  save_top_k: 4
+  save_weights_only: false
