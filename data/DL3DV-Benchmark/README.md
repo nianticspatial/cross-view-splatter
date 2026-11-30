@@ -1,7 +1,7 @@
 # DL3DV-Benchmark — georeferenced outdoor scenes
 
 Forty outdoor scenes from the [DL3DV-10K Benchmark](https://github.com/DL3DV-10K/Dataset) (Ling et al. 2024,
-CC BY-NC 4.0) that we could localise on satellite imagery. Scenes are identified by their DL3DV hash; `dl3dv.csv`
+[DL3DV-10K Terms of Use](https://github.com/DL3DV-10K/Dataset#license)) that we could localise on satellite imagery. Scenes are identified by their DL3DV hash; `dl3dv.csv`
 gives the place name, coordinate and map link of each.
 
 ## Files in this folder
@@ -17,8 +17,10 @@ gives the place name, coordinate and map link of each.
 
 ## Images and poses
 
-We use the official DL3DV-10K Benchmark release unchanged: download the 40 scenes listed in `scenes.json` from
-DL3DV and keep `gaussian_splat/images_4/` (960x540 PNG) and `gaussian_splat/sparse/0/` (COLMAP, one PINHOLE camera at
+We use the official DL3DV-10K Benchmark release unchanged and do not redistribute it. The release is gated: accept
+the terms at <https://huggingface.co/datasets/DL3DV/DL3DV-10K-Benchmark>, run `hf auth login`, then
+`python scripts/data/prepare_benchmark.py dl3dv` downloads the 40 scenes listed in `scenes.json` and verifies the
+images (`python scripts/download_data.py --dataset dl3dv_benchmark` adds our sky masks and sparse depths). It keeps `gaussian_splat/images_4/` (960x540 PNG) and `gaussian_splat/sparse/0/` (COLMAP, one PINHOLE camera at
 the undistorted full resolution, about 3800x2130, slightly different per scene). The poses in `cameras/<hash>.json` are copied from that COLMAP model, so
 nothing else is needed to reproduce our setup.
 

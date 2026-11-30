@@ -1,0 +1,98 @@
+# @package _global_
+
+defaults:
+  - /datasets@_group_.metropolis: metropolis 
+  - override /model: vggt_sat
+  - override /losses: [depth, camera, 3dgs_lpips, 3dgs_mse, 3dgs_depth_consistency, terrain_height, terrain_mse, sky_depth, 3dgs_alpha]
+
+# Logger type: "wandb" or "tensorboard"
+logger: wandb
+
+wandb:
+  name: metropolis_loss_tuning
+  mode: offline  # set to online to log to Weights & Biases
+  tags: [metropolis, sat]
+
+tensorboard:
+  name: metropolis_loss_tuning
+  mode: online
+
+losses:
+  depth:
+    weight: 1.0
+  sky_depth:
+    weight: 0.5
+  camera:
+    weight: 1.0
+  3dgs_alpha:
+    weight: 0.05
+  3dgs_mse:
+    weight: 1.0
+    mode: combined_and_ground_and_terrain
+  3dgs_lpips:
+    weight: 0.1
+  3dgs_depth_consistency:
+    weight: 1
+    mode: ground
+  terrain_height:
+    weight: 1.0
+    use_confidence: True
+  terrain_mse:
+    weight: 0.8
+    mask_ground: false
+    mode: terrain
+
+datasets:
+  metropolis:
+    align_heading: True
+    align_to_direction: north
+    augment_satellite: False
+    load_depth: True
+    view_sampler:
+      num_context_views: 3
+      num_target_views: 2
+
+model:
+  gaussian_config:
+    use_gt_extrinsi_for_rendering: True
+    use_random_background: False 
+    rasterize_mode: classic
+    use_valid_mask_for_detach: True
+  pretrained_weights: ${paths.weights_root}/model.pt
+  freeze: [ aggregator.patch_embed, 
+            aggregator.sat_patch_embed,
+            #aggregator.meta_blocks,
+            aggregator.global_blocks,
+            aggregator.frame_blocks,
+            aggregator.rope,
+            aggregator.camera_token,
+            aggregator.register_token,
+            #aggregator,
+            #depth,
+            #camera,
+            sat_camera,
+            ]
+
+data_loader:
+  train:
+    num_workers: 8
+    batch_size: 4
+
+train:
+  save_debug_every_n_steps: 20
+
+optimizer:
+  lr: 1.0e-4
+  backbone_lr_multiplier: 0.1
+
+trainer:
+  max_steps: 150_000
+  val_check_interval: 250
+  gradient_clip_val: 1
+  accumulate_grad_batches: 1
+
+checkpointing:
+  load: null
+  every_n_train_steps: 1000
+  save_top_k: 2
+  save_weights_only: false

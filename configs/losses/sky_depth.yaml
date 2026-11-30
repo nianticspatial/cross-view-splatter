@@ -1,0 +1,7 @@
+sky_depth:
+  _target_: osmsplat.losses.loss_sky_depth.LossSkyDepthCfg
+
+  name: sky_depth
+  weight: 1
+  sky_min_threshold: 4.0
+  sky_max_threshold: 8.0

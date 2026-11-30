@@ -1,0 +1,46 @@
+# @package _global_
+
+defaults:
+  - /datasets@_group_.vigor: vigor
+  - override /model: vggt_sat
+  - override /hydra/job_logging: disabled
+  - override /hydra/hydra_logging: disabled
+
+# disable hydra job logging
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+
+datasets:
+  vigor:
+    align_heading: True
+    align_to_direction: north
+    augment_satellite: False
+
+wandb:
+  name: vigor_eval
+  mode: offline
+
+checkpointing:
+  load: ${paths.weights_root}/cross_view_splatter_cvpr26.ckpt
+
+test:
+  render_mode: normal
+  compute_3dof_metrics: False
+  compute_nvs_metrics: True
+  compute_depth_metrics: False
+  save_outputs: True
+  save_ply: False
+
+model:
+  pretrained_weights: null
+  heads: [depth, camera, 3dgs, terrain_3dgs]
+  backbone:
+    cross_attention_query: sat
+    sat_camera_token_in: sat
+    metadata_attention: alternate_attention_v2
+    meta_self_attention_acts_on: kv
+    sat_patch_embed: dinov2_vits14_reg
+    meta_block_depth: 12
+    predict_scale: False

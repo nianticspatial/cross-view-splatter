@@ -1,0 +1,9 @@
+depth:
+  _target_: osmsplat.losses.loss_depth.LossDepthCfg
+
+  name: depth
+  weight: 1
+  use_confidence: True
+  confidence_alpha: 0.2
+  loss_type: l2  # Options: l1, l2, huber
+  supervise_gaussian_depth: False  # Whether to supervise the depth from the Gaussian model

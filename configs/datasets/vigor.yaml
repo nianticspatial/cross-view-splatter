@@ -1,0 +1,32 @@
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded
+
+name: vigor
+root: ${paths.data_root}/VIGOR/
+relative_pose: true
+load_every: 1
+cameras_are_circular: False
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+
+use_gps: True
+align_heading: True
+align_to_direction: north
+augment_satellite: false
+single_satellite_per_scene: true
+cities: ["Chicago", "NewYork", "SanFrancisco", "Seattle"]
+vigor_train_split_mode: same
+fov_x: 90.0
+pitch_max_degrees: 0.5
+panorama_rotation_range: 180  # sampling range in degrees, for panorama warping
+pano_sampling_strategy: uniform # random or uniform
+load_depth: True
+
+maps_source: zenith
+use_terrain: True
+return_raw_pano: False
+map_extent_meters: 224
+
+debug_mode: False

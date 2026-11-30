@@ -1,7 +1,7 @@
 # Tanks and Temples (outdoor) — georeferenced benchmark scenes
 
 Ten outdoor scenes from [Tanks and Temples](https://www.tanksandtemples.org/) (Knapitsch et al. 2017,
-CC BY-NC-SA 4.0): Barn, Courthouse, Family, Francis, Horse, Ignatius, Lighthouse, Playground, Temple, Truck.
+[license](https://www.tanksandtemples.org/license/)): Barn, Courthouse, Family, Francis, Horse, Ignatius, Lighthouse, Playground, Temple, Truck.
 
 ## Files in this folder
 
@@ -16,21 +16,25 @@ CC BY-NC-SA 4.0): Barn, Courthouse, Family, Francis, Horse, Ignatius, Lighthouse
 
 ## Images
 
-The images (1920x1080, Lighthouse 2048x1080; JPEG) are **not** the official Tanks and Temples video frames but a
-pre-processed set with COLMAP-derived camera poses in MVSNet camera-file format (`cams/<frame>_cam.txt`:
+The images (1920x1080, Lighthouse 2048x1080; JPEG) are **not** the raw Tanks and Temples image sets but an
+undistorted, pre-processed set with COLMAP-derived camera poses in MVSNet camera-file format (`cams/<frame>_cam.txt`:
 4x4 world-to-camera extrinsic, 3x3 intrinsic). We did not run SfM ourselves; the released point clouds
 (`run.sh`) were triangulated with these poses held fixed, so the poses in `cameras/<Scene>.json` are the
 single source of truth and are identical to `colmap/<Scene>/sparse/0`.
 
-Download (images + the original `cams/*_cam.txt` and `pair.txt`, one tar per scene, ~2.1 GB total):
-**[Google Drive folder](https://drive.google.com/drive/folders/1-9Qm4x_acpEfclWggGFwuhXtXaQNSoF8)** (checksums in
-`SHA256SUMS`). The images are redistributed under the Tanks and Temples CC BY-NC-SA 4.0 terms.
+We do not redistribute the images. They are the undistorted, MVSNet-format release of Yao et al.
+([download links](https://github.com/YoYo000/MVSNet#download)): `tankandtemples.zip` (Family, Francis, Horse,
+Lighthouse, Playground, Temple) and `TAT_training_set_input.zip` (Barn, Courthouse, Ignatius, Truck), which
+also contain the original `cams/*_cam.txt` and `pair.txt`. From the repository root:
 
 ```bash
-pip install gdown
-gdown --folder https://drive.google.com/drive/folders/1-9Qm4x_acpEfclWggGFwuhXtXaQNSoF8 -O tanks_and_temples_outdoor
-cd tanks_and_temples_outdoor && sha256sum -c SHA256SUMS && for f in *.tar; do tar -xf "$f"; done
+python scripts/data/prepare_benchmark.py tandt     # downloads both zips, extracts the 10 scenes, verifies every image
+python scripts/download_data.py --dataset tandt    # our metadata: cams, pair.txt, sky masks, sparse depths
 ```
+
+`prepare_benchmark.py` checks the images against `data/benchmark_sources.json`, so you know you have exactly
+the files the benchmark was computed on. The images remain under the
+[Tanks and Temples license](https://www.tanksandtemples.org/license/).
 
 Result:
 

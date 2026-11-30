@@ -1,0 +1,40 @@
+# @package _global_
+# Novel-view synthesis benchmark on DL3DV-Benchmark with 1 context view.
+#   python -m osmsplat.eval +evaluation=dl3dv_benchmark_1view
+# Results: ${paths.output_root}/test/<wandb.name>/{ground,terrain,combined}_nvs_metrics.json
+
+defaults:
+  - /datasets@_group_.dl3dv_benchmark: dl3dv_benchmark
+  - override /datasets/view_sampler@datasets.dl3dv_benchmark.view_sampler: evaluation
+  - override /model: vggt_sat
+  - override /losses: [depth, camera, 3dgs_lpips, 3dgs_mse, 3dgs_depth_consistency, terrain_height, terrain_mse, sky_depth, 3dgs_alpha, scale]
+  - override /hydra/hydra_logging: disabled
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+
+wandb:
+  name: dl3dv_benchmark_1view
+  mode: offline
+
+test:
+  compute_depth_metrics: False
+  save_ply: False
+
+checkpointing:
+  load: ${paths.weights_root}/cross_view_splatter_cvpr26.ckpt
+
+datasets:
+  dl3dv_benchmark:
+    view_sampler:
+      index_path: assets/dl3dv_ideal_sweep_1_01_21.json
+      num_context_views: 1
+
+model:
+  pretrained_weights: null
+  weights: null
+  gaussian_config:
+    use_gt_extrinsi_for_rendering: False
+    use_gt_intri_for_rendering: False

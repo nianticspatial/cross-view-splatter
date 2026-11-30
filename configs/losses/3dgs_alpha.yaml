@@ -1,0 +1,5 @@
+3dgs_alpha:
+  _target_: osmsplat.losses.loss_3dgs_alpha.Loss3DGSAlphaCfg
+
+  name: 3dgs_alpha
+  weight: 0.01

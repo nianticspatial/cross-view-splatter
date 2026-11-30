@@ -1,0 +1,15 @@
+_target_: osmsplat.gaussian_splatting.GaussianCfg
+
+mode: 3dgs
+
+num_surfaces: 1
+sh_degree: 1
+gaussian_scale_min: 0.001
+gaussian_scale_max: 0.5
+make_scale_invariant: False
+use_gt_intri_for_rendering: True
+use_gt_extrinsi_for_rendering: True
+rasterize_mode: classic
+use_random_background: False
+predict_opacity: True
+use_valid_mask_for_detach: False

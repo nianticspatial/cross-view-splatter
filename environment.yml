@@ -1,0 +1,16 @@
+# System-level dependencies (Python, CUDA toolkit for gsplat, GDAL/PROJ for the Metropolis loader).
+# Python packages are installed with pip afterwards, see README.md.
+name: osmsplat
+channels:
+  - nvidia/label/cuda-12.4.1
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - cuda-toolkit=12.4.1
+  - gcc_linux-64=11  # only needed if gsplat has to be compiled from source
+  - gxx_linux-64=11
+  - gdal
+  - libgdal-core
+  - proj
+  - zstd  # VIGOR terrain archives

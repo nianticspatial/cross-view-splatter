@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osmsplat"
+version = "1.0.0"
+description = "Cross-View Splatter: Feed-Forward View Synthesis with Georeferenced Images (CVPR 2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Matias Turkulainen" },
+  { name = "Akshay Krishnan" },
+  { name = "Filippo Aleotti" },
+  { name = "Mohamed Sayed" },
+  { name = "Guillermo Garcia-Hernando" },
+  { name = "Juho Kannala" },
+  { name = "Arno Solin" },
+  { name = "Gabriel Brostow" },
+  { name = "Daniyar Turmukhambetov" },
+]
+keywords = ["gaussian splatting", "novel view synthesis", "satellite imagery", "feed-forward", "VGGT"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+# torch / torchvision / gsplat must be installed first from their CUDA wheel indices, see README.
+dependencies = [
+  "numpy>=1.26,<2",
+  "einops",
+  "jaxtyping>=0.2.30",
+  "hydra-core>=1.3",
+  "omegaconf>=2.3",
+  "lightning>=2.5,<2.6",
+  "Pillow",
+  "opencv-python",
+  "scipy",
+  "scikit-image",
+  "matplotlib",
+  "tabulate",
+  "dacite",
+  "tqdm",
+  "lpips",
+  "pytorch-msssim",
+  "kornia",
+  "pycolmap>=3.11",
+  "pyproj",
+  "wandb",
+  "tensorboard",
+  "huggingface_hub",
+  "gdown",
+  "safetensors",
+  "tyro",
+  "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-timeout", "pytest-mock", "black==25.1.0", "isort==6.0.1", "ruff"]
+viewer = ["viser==0.2.23", "nerfview"]
+data = ["onnxruntime"]  # sky-mask generation (scripts/data/run_sky_segment.py)
+metropolis = ["metropolis_sdk @ git+https://github.com/mapillary/metropolis_sdk.git", "pyquaternion"]  # + GDAL via conda
+
+[project.urls]
+Homepage = "https://nianticspatial.github.io/cross-view-splatter/"
+Repository = "https://github.com/nianticspatial/cross-view-splatter"
+Paper = "https://arxiv.org/abs/2605.19656"
+Weights = "https://huggingface.co/NianticSpatial/cross-view-splatter"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401", "F541", "F811", "F841"]
+ignore = ["F722", "F821"]  # jaxtyping shape annotations
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+markers = ["gpu: requires a CUDA GPU", "slow: slow test"]
+addopts = "-ra"

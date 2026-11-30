@@ -1,0 +1,19 @@
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_dl3dv
+
+name: dl3dv
+root: ${paths.data_root}/dl3dv_cut3r/
+
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+
+cameras_are_circular: false
+
+load_depth: true
+keep_metric: false
+
+relative_pose: true
+
+debug_mode: False

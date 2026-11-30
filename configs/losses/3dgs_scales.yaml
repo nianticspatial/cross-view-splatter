@@ -1,0 +1,7 @@
+3dgs_scales:
+  _target_: osmsplat.losses.loss_3dgs_scales.Loss3DGSScalesCfg
+
+  name: 3dgs_scales
+  weight: 100
+  l1_loss: true
+  scale_min_threshold: 0.05

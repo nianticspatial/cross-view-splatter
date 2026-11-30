@@ -1,0 +1,6 @@
+terrain_consistency:
+  _target_: osmsplat.losses.loss_terrain_consistency.LossTerrainConsistencyCfg
+
+  name: terrain_consistency
+  weight: 0.1
+  mode: terrain

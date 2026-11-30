@@ -1,4 +1,53 @@
+# --- project ---------------------------------------------------------------
+/datasets/
+/outputs/
+/release/
+/pretrained_weights/
+/scratch/
+/lightning_logs/
+/ckpt_stash/
+/wandb/
+/test-reports/
+/tables/
+/results/
+.hydra/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ply
+*.log
+.env
+# rendered images anywhere except docs/ and assets/
+*.png
+*.jpg
+!docs/**/*.png
+!docs/**/*.jpg
+!assets/**/*.png
+!assets/**/*.jpg
+!geoaligner/assets/*.png
+!geoaligner/assets/*.jpg
+
+# --- os ----------------------------------------------------------------------
 .DS_Store
-__pycache__
+
+# --- python ------------------------------------------------------------------
+__pycache__/
 *.py[cod]
 *$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.pixi/
+.ipynb_checkpoints
+.python-version

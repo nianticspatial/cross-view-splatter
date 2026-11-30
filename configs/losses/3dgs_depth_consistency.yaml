@@ -1,0 +1,9 @@
+3dgs_depth_consistency:
+  _target_: osmsplat.losses.loss_3dgs_depth_consistency.Loss3DGSDepthConsistencyCfg
+
+  name: 3dgs_depth_consistency
+  weight: 0.1
+  clamp_large_error: 0.0
+  clamp_after_step: 0.0
+
+  mode: ground # ground, terrain, combined

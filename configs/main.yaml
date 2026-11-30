@@ -1,0 +1,98 @@
+defaults:
+  - _self_
+  - model: vggt_sat
+  - losses: [3dgs_mse]
+
+# ---------------------------------------------------------------------------
+# Paths. Override with environment variables or on the command line, e.g.
+#   OSMSPLAT_DATA_ROOT=/data python -m osmsplat.eval +evaluation=tandt_benchmark
+#   python -m osmsplat.eval +evaluation=tandt_benchmark paths.data_root=/data
+# ---------------------------------------------------------------------------
+paths:
+  data_root: ${oc.env:OSMSPLAT_DATA_ROOT,./datasets}
+  weights_root: ${oc.env:OSMSPLAT_WEIGHTS_ROOT,./pretrained_weights}
+  output_root: ${oc.env:OSMSPLAT_OUTPUT_ROOT,./outputs}
+
+name: cross-view-splatter
+
+# Logger type: "wandb" or "tensorboard"
+logger: wandb
+
+wandb:
+  entity: null
+  project: cross-view-splatter
+  name: run
+  mode: offline
+
+tensorboard:
+  name: run
+  mode: online
+
+mode: train
+precision: "mixed"
+
+data_loader:
+  train:
+    num_workers: 8
+    persistent_workers: True
+    batch_size: 1
+    seed: 1234
+    pin_memory: False
+  val:
+    num_workers: 1
+    persistent_workers: True
+    batch_size: 1
+    seed: 3456
+    pin_memory: False
+  test:
+    num_workers: 1
+    persistent_workers: True
+    batch_size: 1
+    seed: 2345
+    pin_memory: False
+
+optimizer:
+  lr: 1.0e-4
+  backbone_lr_multiplier: 1
+
+trainer:
+  max_steps: 100_000
+  val_check_interval: 250
+  gradient_clip_val: 1
+  num_nodes: 1
+  devices: 1
+  accumulate_grad_batches: 1
+
+checkpointing:
+  load: null
+  every_n_train_steps: 1_000
+  save_top_k: 2
+  save_weights_only: false
+
+train:
+  train_weights: null
+  align_nvs_poses: false
+  print_log_every_n_steps: 10
+  save_debug_every_n_steps: 250
+  debug_scratch_folder: ${paths.output_root}/debug/${wandb.name}
+  debug_mode: false
+  use_compile: false
+
+test:
+  output_path: ${paths.output_root}/test/${wandb.name}
+  render_mode: normal
+  align_pose: false
+  compute_nvs_metrics: true
+  compute_depth_metrics: true
+  compute_3dof_metrics: false
+  compute_camera_metrics: true
+  save_outputs: True
+  save_ply: False
+  use_mask: false
+  num_context_views_for_eval: -1  # use all context views for evaluation
+
+seed: 111123
+
+hydra:
+  run:
+    dir: ${paths.output_root}/train/${wandb.name}/${now:%Y-%m-%d_%H-%M-%S}

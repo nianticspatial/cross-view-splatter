@@ -1,0 +1,58 @@
+{
+ "hf_repo": "NianticSpatial/cross-view-splatter-data",
+ "files": {
+  "tandt_metadata.tar.gz": {
+   "dataset": "tandt",
+   "size_bytes": 274055064,
+   "sha256": "e6234aaa95a592c106e11148187ba322c9231938384e5b528515f3631a3c8f56",
+   "extract_to": ".",
+   "license": "Metadata derived by the Cross-View Splatter authors; non-commercial research use, subject to the terms of the source dataset."
+  },
+  "dl3dv_benchmark_metadata.tar.gz": {
+   "dataset": "dl3dv_benchmark",
+   "size_bytes": 491669234,
+   "sha256": "8922feba1bc3a6cbc371b221ed572e273e5cedd87bb61a79674d2ab6126d3970",
+   "extract_to": ".",
+   "license": "Metadata derived by the Cross-View Splatter authors; non-commercial research use, subject to the terms of the source dataset."
+  },
+  "vigor_extras.tar.gz": {
+   "dataset": "vigor_extras",
+   "size_bytes": 5485235763,
+   "sha256": "da4ba026aeaf056fec860744268c648b256bb4fd8f7ea7b157afdcbafc58c55a",
+   "extract_to": ".",
+   "license": "VIGOR (Zhu et al. 2021) derived data; splits from SliceMatch/CCVPE authors."
+  },
+  "vigor_terrain_Chicago.tar.zst": {
+   "dataset": "vigor_terrain",
+   "size_bytes": 3900085571,
+   "sha256": "214ce1f00f5b905569dd8a76f441b04e19c53c3a2571fb79ea40ab1f87532c3c",
+   "extract_to": ".",
+   "license": "Terrain height maps derived from public lidar DEMs (TODO: cite source).",
+   "city": "Chicago"
+  },
+  "vigor_terrain_NewYork.tar.zst": {
+   "dataset": "vigor_terrain",
+   "size_bytes": 10198241343,
+   "sha256": "08a8cb0138b8ca7eb5ba48a0ea56848a0072422f6a026522e89f91807e828219",
+   "extract_to": ".",
+   "license": "Terrain height maps derived from public lidar DEMs (TODO: cite source).",
+   "city": "NewYork"
+  },
+  "vigor_terrain_SanFrancisco.tar.zst": {
+   "dataset": "vigor_terrain",
+   "size_bytes": 8228363818,
+   "sha256": "89ce5577751fb59faf745f1cf280ec563db0df727b38f60c77d36c42d37998ca",
+   "extract_to": ".",
+   "license": "Terrain height maps derived from public lidar DEMs (TODO: cite source).",
+   "city": "SanFrancisco"
+  },
+  "vigor_terrain_Seattle.tar.zst": {
+   "dataset": "vigor_terrain",
+   "size_bytes": 7102251848,
+   "sha256": "86e4e8d6a57bc51626d7051609e2cc0a88b4704bca8217176954c1655b2de223",
+   "extract_to": ".",
+   "license": "Terrain height maps derived from public lidar DEMs (TODO: cite source).",
+   "city": "Seattle"
+  }
+ }
+}

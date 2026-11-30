@@ -1,0 +1,10 @@
+camera:
+  _target_: osmsplat.losses.loss_camera.LossCameraCfg
+
+  name: camera
+  weight: 1
+  loss_type: huber  # Options: l1, l2, huber
+  gamma: 0.6
+  weight_T : 1
+  weight_R : 1
+  weight_fl: 1

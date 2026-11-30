@@ -1,0 +1,5 @@
+name: evaluation
+
+# JSON file with {scene: {context: [...], target: [...]}} entries, see assets/
+index_path: ???
+num_context_views: 2

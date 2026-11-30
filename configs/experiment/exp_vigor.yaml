@@ -1,0 +1,90 @@
+# @package _global_
+
+defaults:
+  - /datasets@_group_.vigor: vigor 
+  - override /model: vggt_sat
+  - override /losses: [3dgs_mse, terrain_height]
+
+# Logger type: "wandb" or "tensorboard"
+logger: wandb
+
+wandb:
+  name: vigor_loss_tuning
+  mode: offline  # set to online to log to Weights & Biases
+  tags: [vigor, sat]
+
+tensorboard:
+  name: vigor_loss_tuning
+  mode: online
+
+losses:
+  3dgs_mse:
+    weight: 1.0
+    mode: terrain
+  terrain_height:
+    weight: 1.0
+    use_confidence: True
+
+datasets:
+  vigor:
+    align_heading: True
+    align_to_direction: north
+    augment_satellite: False
+    load_depth: True
+    map_extent_meters: 100
+    view_sampler:
+      num_context_views: 3
+      num_target_views: 2
+    input_image_shape: [448, 448]
+
+model:
+  backbone:
+    metadata_attention: alternate_attention_v2
+  render_size: 448
+  img_size: 518
+  gaussian_config:
+    use_gt_intri_for_rendering: True
+    use_gt_extrinsi_for_rendering: True
+    use_random_background: False 
+    rasterize_mode: classic
+    use_valid_mask_for_detach: True
+  # Fine-tune from the released Cross-View Splatter checkpoint
+  pretrained_weights: ${paths.weights_root}/cross_view_splatter_cvpr26.ckpt
+  freeze: [ aggregator.patch_embed, 
+            aggregator.sat_patch_embed,
+            aggregator.sat_projector,
+            aggregator.meta_blocks,
+            aggregator.global_blocks,
+            aggregator.frame_blocks,
+            aggregator.rope,
+            aggregator.camera_token,
+            aggregator.register_token,
+            #aggregator,
+            depth,
+            camera,
+            gaussian
+            ]
+
+data_loader:
+  train:
+    num_workers: 8
+    batch_size: 1
+
+train:
+  save_debug_every_n_steps: 20
+
+optimizer:
+  lr: 1.0e-4
+  backbone_lr_multiplier: 0.1
+
+trainer:
+  max_steps: 150_000
+  val_check_interval: 250
+  gradient_clip_val: 1
+  accumulate_grad_batches: 1
+
+checkpointing:
+  load: null
+  every_n_train_steps: 1000
+  save_top_k: 2
+  save_weights_only: false

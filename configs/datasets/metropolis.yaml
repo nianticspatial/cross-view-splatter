@@ -1,0 +1,30 @@
+# @package _group_
+
+defaults:
+  - view_sampler: bounded
+  - optional view_sampler_dataset_specific_config@view_sampler: bounded_metropolis
+
+name: metropolis
+root: ${paths.data_root}/metropolis/
+relative_pose: true
+cameras_are_circular: False
+
+overfit_to_scene: null
+input_image_shape: [518, 518]
+
+keep_metric: False
+
+use_gps: True
+
+single_satellite_per_scene: true
+load_depth: True
+use_terrain: True
+
+augment_satellite: False # TODO (not implemented)
+align_heading: True
+align_to_direction: north # this sets so that first image is pointing up in the satellite image
+
+map_extent_meters : 224
+use_normals: True
+
+debug_mode: False
