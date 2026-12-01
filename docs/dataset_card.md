@@ -10,7 +10,8 @@ tags:
 
 # Cross-View Splatter: benchmark metadata and training extras
 
-Metadata for [Cross-View Splatter (CVPR 2026)](https://github.com/nianticspatial/cross-view-splatter).
+Metadata for the paper [Cross-View Splatter: Feed-Forward View Synthesis with Georeferenced Images](https://huggingface.co/papers/2605.19656)
+(CVPR 2026). Code: <https://github.com/nianticspatial/cross-view-splatter>. Model weights: <https://huggingface.co/NianticSpatial/cross-view-splatter>.
 This repository contains only data derived by the authors. It contains **no Tanks and Temples or
 DL3DV images and no satellite imagery**. To run the benchmarks you combine three sources, each with
 one script from the code repository:
